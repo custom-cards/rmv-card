@@ -67,48 +67,52 @@ class RmvCard extends HTMLElement {
       this.appendChild(card)
     }
 
-    var tablehtml = `
-  <table>
-  `
+    var tablehtml = ''
 
-    const next = {
-      'line': state.attributes['line'],
-      'product': state.attributes['product'],
-      'destination': state.attributes['destination'],
-      'departure_time': state.attributes['departure_time'],
-      'minutes': state.attributes['minutes'],
-      'direction': state.attributes['direction']
-    }
-    const journeys = [next].concat(state.attributes['next_departures'])
-
-    for (const journey of journeys) {
-      var destination = journey['destination']
-      if (typeof journey['destination'] === 'undefined') {
-        destination = journey['direction']
-      }
-      const linename = journey['line']
-      const product = journey['product']
-
-      const jtime = new Date(journey['departure_time'] + 'Z')
-      const time = jtime.toISOString().substr(11, 5)
-      const departureIn = this.config.convert_minutes ? this.sec2time(parseInt(journey['minutes']) * 60) : parseInt(journey['minutes'])
-
+    if (state) {
       tablehtml += `
-        <tr>
-          <td class="shrink" style="text-align:center;"><span class="line ${product} ${linename}">${linename}</span></td>
-          <td class="expand">${destination}</td>
-      `
-      tablehtml += `          <td class="shrink" style="text-align:right;">`
+    <table>
+    `
 
-      if (!this.config.hide_minutes) { tablehtml += `${departureIn}` }
-      if (this.config.show_time) { tablehtml += ` <small>(${time})</small>` }
+      const next = {
+        'line': state.attributes['line'],
+        'product': state.attributes['product'],
+        'destination': state.attributes['destination'],
+        'departure_time': state.attributes['departure_time'],
+        'minutes': state.attributes['minutes'],
+        'direction': state.attributes['direction']
+      }
+      const journeys = [next].concat(state.attributes['next_departures'])
 
-      tablehtml += `</td>`
-      tablehtml += `        </tr>`
+      for (const journey of journeys) {
+        var destination = journey['destination']
+        if (typeof journey['destination'] === 'undefined') {
+          destination = journey['direction']
+        }
+        const linename = journey['line']
+        const product = journey['product']
+
+        const jtime = new Date(journey['departure_time'] + 'Z')
+        const time = jtime.toISOString().substr(11, 5)
+        const departureIn = this.config.convert_minutes ? this.sec2time(parseInt(journey['minutes']) * 60) : parseInt(journey['minutes'])
+
+        tablehtml += `
+          <tr>
+            <td class="shrink" style="text-align:center;"><span class="line ${product} ${linename}">${linename}</span></td>
+            <td class="expand">${destination}</td>
+        `
+        tablehtml += `          <td class="shrink" style="text-align:right;">`
+
+        if (!this.config.hide_minutes) { tablehtml += `${departureIn}` }
+        if (this.config.show_time) { tablehtml += ` <small>(${time})</small>` }
+
+        tablehtml += `</td>`
+        tablehtml += `        </tr>`
+      }
+      tablehtml += `
+    </table>
+    `
     }
-    tablehtml += `
-  </table>
-  `
 
     this.content.innerHTML = tablehtml
   }
