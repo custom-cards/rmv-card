@@ -1,9 +1,9 @@
 class RmvCard extends HTMLElement {
   sec2time(timeInSeconds) {
-    var pad = function(num, size) { return ('000' + num).slice(size * -1); },
-        time = parseFloat(timeInSeconds).toFixed(3),
-        hours = Math.floor(time / 60 / 60),
-        minutes = Math.floor(time / 60) % 60;
+    var pad = function (num, size) { return ('000' + num).slice(size * -1); },
+      time = parseFloat(timeInSeconds).toFixed(3),
+      hours = Math.floor(time / 60 / 60),
+      minutes = Math.floor(time / 60) % 60;
 
     return pad(hours, 2) + ':' + pad(minutes, 2);
   }
@@ -11,8 +11,13 @@ class RmvCard extends HTMLElement {
   set hass(hass) {
     const entityId = this.config.entity
     const state = hass.states[entityId]
-    if (this.config.friendly_name) { var name = this.config.friendly_name }
-    else { var name = state.attributes['friendly_name'] }
+
+    if (this.config.friendly_name) {
+      var name = this.config.friendly_name
+    }
+    else {
+      var name = state?.attributes['friendly_name'] ?? entityId
+    }
 
     if (!this.content) {
       const card = document.createElement('ha-card')
@@ -75,6 +80,7 @@ class RmvCard extends HTMLElement {
       'direction': state.attributes['direction']
     }
     const journeys = [next].concat(state.attributes['next_departures'])
+
     for (const journey of journeys) {
       var destination = journey['destination']
       if (typeof journey['destination'] === 'undefined') {
@@ -85,7 +91,7 @@ class RmvCard extends HTMLElement {
 
       const jtime = new Date(journey['departure_time'] + 'Z')
       const time = jtime.toISOString().substr(11, 5)
-      const departureIn = this.config.convert_minutes ? this.sec2time(parseInt(journey['minutes'])*60) : parseInt(journey['minutes'])
+      const departureIn = this.config.convert_minutes ? this.sec2time(parseInt(journey['minutes']) * 60) : parseInt(journey['minutes'])
 
       tablehtml += `
         <tr>
@@ -93,10 +99,11 @@ class RmvCard extends HTMLElement {
           <td class="expand">${destination}</td>
       `
       tablehtml += `          <td class="shrink" style="text-align:right;">`
+
       if (!this.config.hide_minutes) { tablehtml += `${departureIn}` }
       if (this.config.show_time) { tablehtml += ` <small>(${time})</small>` }
-      tablehtml += `</td>`
 
+      tablehtml += `</td>`
       tablehtml += `        </tr>`
     }
     tablehtml += `
