@@ -70,7 +70,7 @@ class RmvCard extends HTMLElement {
         background-color: var(--error-color);
         color: var(--text-primary-color);
         font-weight: 500;
-        margin: 8px 0;
+        margin: 8px;
       }
       ha-icon {
         --mdc-icon-size: 24px;
@@ -135,7 +135,7 @@ class RmvCard extends HTMLElement {
       tablehtml += `
         <div class="error-container">
           <ha-icon icon="mdi:alert-circle"></ha-icon>
-          <span class="error-message">Error: Couldn't get state of entity ${entityId}. Please check your RMV integration.</span>
+          <span class="error-message">Error: Couldn't get state of entity ${entityId}.<br/>Please check your RMV integration.</span>
         </div>
       `
     }
