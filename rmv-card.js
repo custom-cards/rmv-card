@@ -88,7 +88,9 @@ class RmvCard extends HTMLElement {
     var tablehtml = ''
 
     if (typeof state !== 'undefined') {
-      tablehtml += '<table>'
+      tablehtml += `
+    <table>
+    `
 
       const next = {
         'line': state.attributes['line'],
@@ -109,30 +111,31 @@ class RmvCard extends HTMLElement {
         const product = journey['product']
 
         const jtime = new Date(journey['departure_time'] + 'Z')
-        const time = jtime.toISOString().slice(11, 5)
+        const time = jtime.toISOString().substr(11, 5)
         const departureIn = this.config.convert_minutes ? this.sec2time(parseInt(journey['minutes']) * 60) : parseInt(journey['minutes'])
 
         tablehtml += `
           <tr>
-            <td class="shrink" style="text-align:center;">
-              <span class="line ${product} ${linename}">${linename}</span>
-            </td>
+            <td class="shrink" style="text-align:center;"><span class="line ${product} ${linename}">${linename}</span></td>
             <td class="expand">${destination}</td>
         `
-        tablehtml += '<td class="shrink" style="text-align:right;">'
+        tablehtml += `          <td class="shrink" style="text-align:right;">`
 
         if (!this.config.hide_minutes) { tablehtml += `${departureIn}` }
         if (this.config.show_time) { tablehtml += ` <small>(${time})</small>` }
 
-        tablehtml += '</td></tr>'
+        tablehtml += `</td>`
+        tablehtml += `        </tr>`
       }
-      tablehtml += '</table>'
+      tablehtml += `
+    </table>
+    `
     }
     else {
       tablehtml += `
         <div class="error-container">
-          <ha-icon icon="mdi:alert-circle" />
-          <span class="error-message">Error: Couldn't get state of entity <i>${entityId}</i>.<br/>Please check your RMV integration.</span>
+          <ha-icon icon="mdi:alert-circle"></ha-icon>
+          <span class="error-message">Error: Couldn't get state of entity ${entityId}.<br/>Please check your RMV integration.</span>
         </div>
       `
     }
