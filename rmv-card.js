@@ -12,6 +12,8 @@ class RmvCard extends HTMLElement {
     const entityId = this.config.entity
     const state = hass.states[entityId]
 
+    console.log(`state of ${entityId}: ${state}`)
+
     if (this.config.friendly_name) {
       var name = this.config.friendly_name
     }
@@ -69,7 +71,7 @@ class RmvCard extends HTMLElement {
 
     var tablehtml = ''
 
-    if (state) {
+    if (typeof state !== 'undefined') {
       tablehtml += `
     <table>
     `
