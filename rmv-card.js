@@ -61,6 +61,24 @@ class RmvCard extends HTMLElement {
       span.Bahn {
         background-color: #000000;
       }
+      .error-container {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        gap: 12px;
+        border-radius: 8px;
+        background-color: var(--error-color);
+        color: var(--text-primary-color);
+        font-weight: 500;
+        margin: 8px 0;
+      }
+      ha-icon {
+        --mdc-icon-size: 24px;
+        flex-shrink: 0;
+      }
+      .error-message {
+        font-size: 0.9em;
+      }
       `
       card.appendChild(style)
       card.appendChild(this.content)
@@ -112,6 +130,14 @@ class RmvCard extends HTMLElement {
       tablehtml += `
     </table>
     `
+    }
+    else {
+      tablehtml += `
+        <div class="error-container">
+          <ha-icon icon="mdi:alert-circle"></ha-icon>
+          <span class="error-message">Configuration Error: Couldn't get state of entity ${entityId}. Please ccheck your RMV integration.</span>
+        </div>
+      `
     }
 
     this.content.innerHTML = tablehtml
