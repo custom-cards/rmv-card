@@ -135,7 +135,7 @@ class RmvCard extends HTMLElement {
       tablehtml += `
         <div class="error-container">
           <ha-icon icon="mdi:alert-circle"></ha-icon>
-          <span class="error-message">Error: Couldn't get state of entity ${entityId}.<br/>Please check your RMV integration.</span>
+          <span class="error-message">Error: Couldn't get state of entity <i>${entityId}</i>.<br/>Please check your RMV integration.</span>
         </div>
       `
     }
