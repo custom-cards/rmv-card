@@ -12,7 +12,7 @@ class RmvCard extends HTMLElement {
     const entityId = this.config.entity
     const state = hass.states[entityId]
     if (this.config.friendly_name) { var name = this.config.friendly_name }
-    else { var name = state.attributes['friendly_name'] }
+    else { var name = state ? state.attributes['friendly_name'] : entityId }
 
     if (!this.content) {
       const card = document.createElement('ha-card')
@@ -62,6 +62,14 @@ class RmvCard extends HTMLElement {
       this.appendChild(card)
     }
 
+    // While the RMV API is unreachable the entity is missing or "unavailable" and
+    // has no departure attributes; rendering it would throw and break the card.
+    if (!state || !state.attributes['departure_time']) {
+      const status = state ? state.state : 'not found'
+      this.content.innerHTML = `<p style="padding: 0 16px 16px;">No departures (${status})</p>`
+      return
+    }
+
     var tablehtml = `
   <table>
   `
@@ -74,7 +82,7 @@ class RmvCard extends HTMLElement {
       'minutes': state.attributes['minutes'],
       'direction': state.attributes['direction']
     }
-    const journeys = [next].concat(state.attributes['next_departures'])
+    const journeys = [next].concat(state.attributes['next_departures'] || [])
     for (const journey of journeys) {
       var destination = journey['destination']
       if (typeof journey['destination'] === 'undefined') {
@@ -84,6 +92,7 @@ class RmvCard extends HTMLElement {
       const product = journey['product']
 
       const jtime = new Date(journey['departure_time'] + 'Z')
+      if (isNaN(jtime)) { continue }
       const time = jtime.toISOString().substr(11, 5)
       const departureIn = this.config.convert_minutes ? this.sec2time(parseInt(journey['minutes'])*60) : parseInt(journey['minutes'])
 
