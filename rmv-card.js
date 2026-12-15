@@ -85,6 +85,13 @@ class RmvCard extends HTMLElement {
       this.appendChild(card)
     }
 
+    // While the RMV API is unreachable the entity exists but has no departure
+    // attributes; rendering it would throw and break the card.
+    if (typeof state !== 'undefined' && !state.attributes['departure_time']) {
+      this.content.innerHTML = `<p style="padding: 0 16px 16px;">No departures (${state.state})</p>`
+      return
+    }
+
     var tablehtml = ''
 
     if (typeof state !== 'undefined') {
@@ -100,7 +107,7 @@ class RmvCard extends HTMLElement {
         'minutes': state.attributes['minutes'],
         'direction': state.attributes['direction']
       }
-      const journeys = [next].concat(state.attributes['next_departures'])
+      const journeys = [next].concat(state.attributes['next_departures'] || [])
 
       for (const journey of journeys) {
         var destination = journey['destination']
@@ -111,6 +118,7 @@ class RmvCard extends HTMLElement {
         const product = journey['product']
 
         const jtime = new Date(journey['departure_time'] + 'Z')
+        if (isNaN(jtime)) { continue }
         const time = jtime.toISOString().substr(11, 5)
         const departureIn = this.config.convert_minutes ? this.sec2time(parseInt(journey['minutes']) * 60) : parseInt(journey['minutes'])
 
