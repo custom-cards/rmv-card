@@ -1,5 +1,7 @@
 # rmv-card
 
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=custom-cards&repository=rmv-card&category=plugin)
+
 This card generates a simple departure card for the RMV public transport service.
 
 ![example](example.png)
@@ -15,6 +17,8 @@ This card generates a simple departure card for the RMV public transport service
 | hide_minutes      | boolean | **Optional** | Hide minutes until departure                | `false`                    |
 | show_time         | boolean | **Optional** | Show absolute departure time                | `false`                    |
 | convert_minutes   | boolean | **Optional** | Show minutes until departure as hh:mm       | `false`                    |
+
+<!-- ha-marketplace:exclude-start -->
 
 ## Installation
 
@@ -72,6 +76,8 @@ Add a custom element in your `ui-lovelace.yaml`
         entity:
           - sensor.frankfurt_main_hauptbahnhof
 ```
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Credits
 
